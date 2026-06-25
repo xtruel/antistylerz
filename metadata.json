@@ -1,0 +1,6 @@
+{
+  "name": "ANTISTYLERZ",
+  "description": "Graffiti and street art social network with a raw, rebellious underground aesthetic.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

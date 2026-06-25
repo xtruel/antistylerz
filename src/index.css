@@ -1,0 +1,157 @@
+@import url('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=JetBrains+Mono:wght@400;700;800&family=Space+Grotesk:wght@500;700;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", "Noto Sans JP", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-graff: "Dela Gothic One", sans-serif;
+  
+  --color-acidgreen: #39FF14;
+  --color-fluoorange: #FF5F1F;
+  --color-neonmagenta: #FF007F;
+  --color-dirtyblack: #0D0D0D;
+  --color-grungegrey: #222222;
+  --color-zinepaper: #D9D2C9;
+  
+  --shadow-brutal: 4px 4px 0px 0px #000000;
+  --shadow-brutal-lg: 8px 8px 0px 0px #000000;
+  --shadow-acid: 4px 4px 0px 0px #39FF14;
+  --shadow-fluo: 4px 4px 0px 0px #FF5F1F;
+  --shadow-magenta: 4px 4px 0px 0px #FF007F;
+}
+
+/* Custom styles for retro grunge vibe */
+@layer base {
+  body {
+    background-color: #0D0D0D;
+    color: #E2E8F0;
+    font-family: var(--font-sans);
+    background-image: 
+      radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 16px 16px, 32px 32px, 32px 32px;
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+}
+
+/* CRT Scanline & Screen Glitch Effect */
+.crt-overlay {
+  pointer-events: none;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+  background-size: 100% 4px;
+  z-index: 999;
+}
+
+.photocopy-texture {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E");
+}
+
+/* Spray splatter effect simulation */
+.spray-splatter {
+  background-image: radial-gradient(circle, var(--color-acidgreen) 1px, transparent 1px),
+                    radial-gradient(circle, var(--color-fluoorange) 1px, transparent 1px);
+  background-size: 12px 12px, 18px 18px;
+  background-position: 0 0, 6px 6px;
+  opacity: 0.12;
+}
+
+/* Hard pixel style scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #1A1A1A;
+  border-left: 2px solid #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: #222222;
+  border: 2px solid #000000;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #39FF14;
+}
+
+/* Font styles */
+.font-graffiti-header {
+  font-family: var(--font-graff);
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+/* Stencil text effect */
+.stencil-text {
+  -webkit-text-stroke: 1px currentColor;
+  color: transparent;
+}
+
+/* Custom animation for blinking floppy indicators */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.pixel-blink {
+  animation: blink 1s infinite steps(1);
+}
+
+/* Halftone style dots */
+.halftone-bg {
+  background-image: radial-gradient(#000000 20%, transparent 20%), radial-gradient(#000000 20%, transparent 20%);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+  opacity: 0.15;
+}
+
+/* Night vision inverted mode - Negative film scanner vibe */
+.night-vision-mode {
+  filter: invert(1) hue-rotate(180deg) contrast(1.15) brightness(0.95);
+  background-color: #F2F2F2 !important;
+}
+
+/* Ensure background of body shifts nicely */
+.night-vision-mode body {
+  background-color: #F2F2F2 !important;
+}
+
+/* Page turn animation style classes */
+.zine-page-transition {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+
+/* Gritty RGB-shifting glitch animation for street art photos */
+@keyframes glitch-rgb {
+  0% {
+    filter: drop-shadow(0 0 0 transparent);
+    transform: translate(0) scale(1);
+  }
+  12% {
+    filter: drop-shadow(4px -1px 0 #FF007F) drop-shadow(-4px 2px 0 #00FFFF) contrast(1.4) saturate(1.8);
+    transform: translate(-3px, 1px) scale(1.02) skewX(2deg);
+  }
+  24% {
+    filter: drop-shadow(-4px 2px 0 #39FF14) drop-shadow(3px -2px 0 #FF007F) saturate(2.5);
+    transform: translate(3px, -2px) scale(1.03) skewX(-2deg);
+  }
+  36% {
+    filter: drop-shadow(0 0 0 transparent);
+    transform: translate(0) scale(1) skewX(0);
+  }
+  48% {
+    filter: drop-shadow(3px 2px 0 #FF007F) drop-shadow(-3px -2px 0 #00FFFF) brightness(1.2);
+    transform: translate(-1px, -1px) scale(1.01) skewX(1deg);
+  }
+  60% {
+    filter: drop-shadow(0 0 0 transparent);
+    transform: translate(0) scale(1);
+  }
+}
+
+.glitch-image-hover {
+  transition: filter 0.1s ease, transform 0.1s ease;
+}
+
+.glitch-image-hover:hover {
+  animation: glitch-rgb 0.6s infinite steps(2);
+  cursor: pointer;
+}
